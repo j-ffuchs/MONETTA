@@ -1,0 +1,387 @@
+{
+  "bancos": {
+    "label": "Bancos",
+    "fields": {
+      "nome": {
+        "label": "Nome",
+        "type": "text",
+        "required": true
+      },
+      "codigo": {
+        "label": "Código bancário",
+        "type": "text"
+      },
+      "abreviacao": {
+        "label": "Nome abreviado",
+        "type": "text"
+      },
+      "cor": {
+        "label": "Cor",
+        "type": "color"
+      },
+      "observacoes": {
+        "label": "Observações",
+        "type": "text"
+      },
+      "ativo": {
+        "label": "Ativo",
+        "type": "yes"
+      }
+    }
+  },
+  "tipos_conta": {
+    "label": "Tipos de conta",
+    "fields": {
+      "nome": {
+        "label": "Nome",
+        "type": "text",
+        "required": true
+      },
+      "beneficio": {
+        "label": "Conta de benefício de utilização restrita",
+        "type": "bool"
+      },
+      "classificacao": {
+        "label": "Classificação patrimonial",
+        "type": "Disponível|Investimento|Reserva|Outros ativos"
+      },
+      "imediata": {
+        "label": "Disponibilidade imediata",
+        "type": "bool"
+      },
+      "cor": {
+        "label": "Cor",
+        "type": "color"
+      },
+      "observacoes": {
+        "label": "Observações",
+        "type": "text"
+      },
+      "ativo": {
+        "label": "Ativo",
+        "type": "yes"
+      }
+    }
+  },
+  "categorias": {
+    "label": "Categorias",
+    "fields": {
+      "nome": {
+        "label": "Nome",
+        "type": "text",
+        "required": true
+      },
+      "natureza": {
+        "label": "Natureza",
+        "type": "Despesa|Receita"
+      },
+      "superior_id": {
+        "label": "Categoria superior",
+        "type": "@categorias"
+      },
+      "essencial": {
+        "label": "Essencial",
+        "type": "bool"
+      },
+      "comportamento": {
+        "label": "Comportamento",
+        "type": "Fixa|Variável"
+      },
+      "icone": {
+        "label": "Ícone",
+        "type": "text"
+      },
+      "cor": {
+        "label": "Cor",
+        "type": "color"
+      },
+      "observacoes": {
+        "label": "Observações",
+        "type": "text"
+      },
+      "ativo": {
+        "label": "Ativo",
+        "type": "yes"
+      }
+    }
+  },
+  "tipos_pagamento": {
+    "label": "Tipos de pagamento",
+    "fields": {
+      "nome": {
+        "label": "Nome",
+        "type": "text",
+        "required": true
+      },
+      "imediato": {
+        "label": "Movimenta conta imediatamente",
+        "type": "bool"
+      },
+      "parcelamento": {
+        "label": "Permite parcelamento",
+        "type": "bool"
+      },
+      "exige_cartao": {
+        "label": "Exige cartão de crédito",
+        "type": "bool"
+      },
+      "agendamento": {
+        "label": "Permite agendamento",
+        "type": "bool"
+      },
+      "confirmacao": {
+        "label": "Exige confirmação",
+        "type": "bool"
+      },
+      "cor": {
+        "label": "Cor",
+        "type": "color"
+      },
+      "observacoes": {
+        "label": "Observações",
+        "type": "text"
+      },
+      "ativo": {
+        "label": "Ativo",
+        "type": "yes"
+      }
+    }
+  },
+  "contas_financeiras": {
+    "label": "Contas financeiras",
+    "fields": {
+      "nome": {
+        "label": "Nome",
+        "type": "text",
+        "required": true
+      },
+      "tipo_id": {
+        "label": "Tipo de conta",
+        "type": "@tipos_conta",
+        "required": true
+      },
+      "banco_id": {
+        "label": "Instituição",
+        "type": "@bancos"
+      },
+      "titular": {
+        "label": "Titular",
+        "type": "text",
+        "required": true
+      },
+      "cheque_especial": {
+        "label": "Cheque especial",
+        "type": "money"
+      },
+      "minimo": {
+        "label": "Saldo mínimo desejado",
+        "type": "money"
+      },
+      "consolidar": {
+        "label": "Incluir no saldo consolidado",
+        "type": "yes"
+      },
+      "saldo_disponivel": {
+        "label": "Considerar no saldo disponível",
+        "type": "yes"
+      },
+      "projetar": {
+        "label": "Incluir nas projeções",
+        "type": "yes"
+      },
+      "imediata": {
+        "label": "Disponibilidade imediata",
+        "type": "yes"
+      },
+      "icone": {
+        "label": "Ícone",
+        "type": "text"
+      },
+      "cor": {
+        "label": "Cor",
+        "type": "color"
+      },
+      "observacoes": {
+        "label": "Observações",
+        "type": "text"
+      },
+      "ativo": {
+        "label": "Ativo",
+        "type": "yes"
+      }
+    }
+  },
+  "contrapartes": {
+    "label": "Pessoas e estabelecimentos",
+    "fields": {
+      "nome": {
+        "label": "Nome",
+        "type": "text",
+        "required": true
+      },
+      "tipo": {
+        "label": "Tipo",
+        "type": "Pessoa física|Estabelecimento|Empresa"
+      },
+      "papel": {
+        "label": "Papel financeiro",
+        "type": "Credor|Pagador|Fornecedor|Credor e pagador"
+      },
+      "fantasia": {
+        "label": "Nome fantasia",
+        "type": "text"
+      },
+      "documento": {
+        "label": "CPF ou CNPJ",
+        "type": "text"
+      },
+      "categoria_id": {
+        "label": "Categoria padrão",
+        "type": "@categorias"
+      },
+      "cor": {
+        "label": "Cor",
+        "type": "color"
+      },
+      "observacoes": {
+        "label": "Observações",
+        "type": "text"
+      },
+      "ativo": {
+        "label": "Ativo",
+        "type": "yes"
+      }
+    }
+  },
+  "centros_custo": {
+    "label": "Centros de custos",
+    "fields": {
+      "nome": {
+        "label": "Nome",
+        "type": "text",
+        "required": true
+      },
+      "cor": {
+        "label": "Cor",
+        "type": "color"
+      },
+      "observacoes": {
+        "label": "Observações",
+        "type": "text"
+      },
+      "ativo": {
+        "label": "Ativo",
+        "type": "yes"
+      }
+    }
+  },
+  "tags": {
+    "label": "Tags",
+    "fields": {
+      "nome": {
+        "label": "Nome",
+        "type": "text",
+        "required": true
+      },
+      "cor": {
+        "label": "Cor",
+        "type": "color"
+      },
+      "observacoes": {
+        "label": "Observações",
+        "type": "text"
+      },
+      "ativo": {
+        "label": "Ativo",
+        "type": "yes"
+      }
+    }
+  },
+  "cartoes_credito": {
+    "label": "Cartões de crédito",
+    "fields": {
+      "nome": {
+        "label": "Nome",
+        "type": "text",
+        "required": true
+      },
+      "banco_id": {
+        "label": "Instituição",
+        "type": "@bancos"
+      },
+      "bandeira": {
+        "label": "Bandeira",
+        "type": "text"
+      },
+      "titular": {
+        "label": "Titular",
+        "type": "text",
+        "required": true
+      },
+      "final": {
+        "label": "Quatro últimos dígitos",
+        "type": "final",
+        "required": true
+      },
+      "limite": {
+        "label": "Limite total",
+        "type": "money",
+        "required": true
+      },
+      "alerta": {
+        "label": "Limite de alerta",
+        "type": "money"
+      },
+      "fechamento": {
+        "label": "Dia de fechamento",
+        "type": "dia",
+        "required": true
+      },
+      "vencimento": {
+        "label": "Dia de vencimento",
+        "type": "dia",
+        "required": true
+      },
+      "no_fechamento": {
+        "label": "Compras no fechamento",
+        "type": "Próximo ciclo|Ciclo atual"
+      },
+      "modalidade": {
+        "label": "Modalidade de controle",
+        "type": "Híbrido|Detalhado|Consolidado"
+      },
+      "categoria_consolidada_id": {
+        "label": "Categoria padrão do complemento",
+        "type": "@categorias"
+      },
+      "gasto_planejado": {
+        "label": "Gasto mensal planejado",
+        "type": "money"
+      },
+      "alerta_mensal": {
+        "label": "Alerta de gasto mensal",
+        "type": "money"
+      },
+      "conta_id": {
+        "label": "Conta padrão para pagamento",
+        "type": "@contas_financeiras"
+      },
+      "melhor_dia": {
+        "label": "Melhor dia de compra (opcional)",
+        "type": "dia"
+      },
+      "cor": {
+        "label": "Cor",
+        "type": "color"
+      },
+      "observacoes": {
+        "label": "Observações",
+        "type": "text"
+      },
+      "ativo": {
+        "label": "Ativo",
+        "type": "yes"
+      }
+    }
+  }
+}
